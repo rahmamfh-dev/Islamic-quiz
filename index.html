@@ -820,7 +820,6 @@
         <div class="setup-header">
           <div class="setup-title-wrap">
             <h1>مسابقة التربية الإسلامية — الصف العاشر</h1>
-            <p>تطبيق صفي يعمل بدون إنترنت • خط كبير وواضح للعرض المباشر على اللابتوب</p>
           </div>
           <div style="display:flex; gap:8px;">
             <button type="button" class="top-icon-btn" id="setup-mute-btn" title="كتم/تشغيل الصوت">🔊 الصوت</button>
@@ -873,8 +872,6 @@
               خلط الأسئلة عشوائياً
             </label>
             <label class="toggle-label">
-              <input type="checkbox" id="scoreboard-toggle" checked>
-              إظهار لوحة نقاط الفرق (فريق 1 / فريق 2)
             </label>
           </div>
         </div>
@@ -1154,7 +1151,7 @@
       filterLesson: 'all',
       timerSeconds: 0,        // 0 | 15 | 30 | 45
       shuffle: true,
-      showScoreboard: true,
+      showScoreboard: false,
       muted: false,
 
       activeQuestions: [],
