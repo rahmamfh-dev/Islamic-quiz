@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مسابقة التربية الإسلامية — الصف العاشر</title>
+  <style>
+    /* Reset & Base Typography - Offline System Fonts Only */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-gradient: linear-gradient(135deg, #2b1055 0%, #46178f 55%, #1d2671 100%);
+      --card-bg: #ffffff;
+      --text-dark: #1a1a2e;
+      --text-muted: #555570;
+
+      /* Kahoot-style vivid high-contrast button colors */
+      --c-red: #e21b3c;
+      --c-red-dark: #b0122d;
+      --c-blue: #1368ce;
+      --c-blue-dark: #0c4d9c;
+      --c-yellow: #d89e00;
+      --c-yellow-dark: #a67900;
+      --c-green: #26890c;
+      --c-green-dark: #1b6308;
+
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg-gradient);
+      color: #ffffff;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* App Container */
+    .app-shell {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Hidden utility */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Buttons base */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s ease, background-color 0.2s ease;
+      user-select: none;
+    }
+    button:active {
+      transform: translateY(2px) scale(0.985);
+    }
+
+    /* ================= SETUP SCREEN ================= */
+    #setup-screen {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .setup-card {
+      background: var(--card-bg);
+      color: var(--text-dark);
+      width: 100%;
+      max-width: 920px;
+      border-radius: 28px;
+      padding: 28px 34px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .setup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      border-bottom: 3px solid #f0eef7;
+      padding-bottom: 14px;
+    }
+
+    .setup-title-wrap h1 {
+      font-size: clamp(1.5rem, 3.2vw, 2.3rem);
+      font-weight: 900;
+      color: #3c1378;
+      line-height: 1.25;
+    }
+
+    .setup-title-wrap p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .top-icon-btn {
+      background: #f1eff8;
+      color: #3c1378;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 2px solid #e2dcf2;
+    }
+    .top-icon-btn:hover {
+      background: #e5dff5;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 720px) {
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+      .setup-card {
+        padding: 20px;
+      }
+    }
+
+    .setting-group {
+      background: #f8f7fc;
+      border: 2px solid #ebe7f5;
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .setting-group.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .setting-label {
+      display: block;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #3c1378;
+      margin-bottom: 10px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      background: #ffffff;
+      color: var(--text-dark);
+      border: 2px solid #d7d0ea;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      flex: 1 1 auto;
+      text-align: center;
+    }
+    .pill-btn:hover {
+      border-color: #6b33c6;
+    }
+    .pill-btn.active {
+      background: #46178f;
+      color: #ffffff;
+      border-color: #46178f;
+      box-shadow: 0 4px 12px rgba(70, 23, 143, 0.28);
+    }
+
+    select.lesson-select {
+      width: 100%;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      border: 2px solid #d7d0ea;
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+    select.lesson-select:focus {
+      outline: none;
+      border-color: #46178f;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+    }
+
+    .toggle-label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toggle-label input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: #46178f;
+      cursor: pointer;
+    }
+
+    .start-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .count-preview {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #3c1378;
+      background: #f0ebf9;
+      padding: 12px 18px;
+      border-radius: 14px;
+    }
+
+    .btn-start {
+      flex: 1;
+      min-width: 240px;
+      background: linear-gradient(135deg, #26890c 0%, #1ea82b 100%);
+      color: #ffffff;
+      font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+      font-weight: 900;
+      padding: 16px 28px;
+      border-radius: 16px;
+      box-shadow: 0 6px 0 #155c06, 0 12px 24px rgba(0, 0, 0, 0.2);
+    }
+    .btn-start:hover {
+      filter: brightness(1.06);
+    }
+
+    /* ================= QUIZ SCREEN (Laptop-First Giant Readable UI) ================= */
+    #quiz-screen {
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 14px 12px;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    /* Slim Top Bar */
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(20, 10, 44, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 6px 12px;
+      flex-shrink: 0;
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-counter {
+      background: #ffffff;
+      color: #2b1055;
+      font-size: 1.05rem;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .badge-lesson {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 340px;
+    }
+
+    .badge-type {
+      background: #f59e0b;
+      color: #1f1600;
+      font-size: 0.9rem;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .mini-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Optional Team Scoreboard Strip (Slim) */
+    .scoreboard-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .team-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text-dark);
+      padding: 4px 12px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      font-weight: 900;
+    }
+
+    .team-box.team-1 { border-right: 6px solid var(--c-blue); }
+    .team-box.team-2 { border-right: 6px solid var(--c-red); }
+
+    .team-name { font-size: 1rem; }
+    .team-score {
+      font-size: 1.25rem;
+      min-width: 28px;
+      text-align: center;
+      color: #3c1378;
+    }
+    .team-plus {
+      background: #26890c;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+    .team-minus {
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 0.95rem;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+
+    /* Timer Bar */
+    .timer-wrap {
+      width: 100%;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #22c55e, #facc15);
+      border-radius: 999px;
+      transition: width 0.25s linear, background 0.3s ease;
+    }
+    .timer-fill.urgent {
+      background: linear-gradient(90deg, #ef4444, #f97316);
+    }
+
+    /* GIANT QUESTION CARD */
+    .question-stage {
+      flex: 1.1;
+      min-height: 0;
+      background: #ffffff;
+      color: #111827;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 34px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .question-text {
+      font-size: clamp(2.1rem, 4.1vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.38;
+      color: #0f172a;
+      max-width: 96%;
+      word-wrap: break-word;
+    }
+
+    .timer-pill {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      background: #46178f;
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 900;
+      min-width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    .timer-pill.urgent {
+      background: #dc2626;
+      animation: pulse 0.7s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    /* Feedback Banner */
+    .feedback-banner {
+      position: absolute;
+      bottom: 12px;
+      padding: 7px 26px;
+      border-radius: 999px;
+      font-size: clamp(1.1rem, 2vw, 1.55rem);
+      font-weight: 900;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+      animation: popIn 0.2s ease-out;
+    }
+    .feedback-banner.correct {
+      background: var(--success-bg);
+      color: #14532d;
+      border: 3px solid var(--success);
+    }
+    .feedback-banner.wrong {
+      background: var(--danger-bg);
+      color: #7f1d1d;
+      border: 3px solid var(--danger);
+    }
+    .feedback-banner.timeout {
+      background: #fef3c7;
+      color: #78350f;
+      border: 3px solid #f59e0b;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* GIANT KAHOOT CHOICES GRID */
+    .options-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .options-grid.tf-mode {
+      grid-template-rows: 1fr;
+    }
+
+    /* Fill-in-the-blank interactive styling */
+    .blank-pill {
+      display: inline-block;
+      min-width: 110px;
+      padding: 0 12px;
+      margin: 0 6px;
+      color: #6b21a8;
+      border-bottom: 5px dashed #7c3aed;
+      background: #f5f3ff;
+      border-radius: 10px 10px 4px 4px;
+      line-height: 1.25;
+      vertical-align: baseline;
+    }
+
+    .blank-pill.revealed {
+      color: #14532d;
+      background: #dcfce7;
+      border-bottom: 5px solid #16a34a;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22);
+      animation: popIn 0.25s ease-out;
+    }
+
+    .options-grid.fill-mode {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .btn-reveal-answer {
+      width: 100%;
+      height: 100%;
+      min-height: 110px;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #1f1600;
+      border-radius: var(--radius-md);
+      font-size: clamp(1.8rem, 3.6vw, 3rem);
+      font-weight: 900;
+      box-shadow: 0 8px 0 #92400e, 0 12px 24px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .btn-reveal-answer:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+
+    .fill-grade-row {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .option-btn {
+      border-radius: var(--radius-md);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 16px;
+      padding: 12px 22px;
+      text-align: right;
+      font-size: clamp(1.5rem, 2.9vw, 2.6rem);
+      font-weight: 900;
+      line-height: 1.25;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.24);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .options-grid.tf-mode .option-btn {
+      justify-content: center;
+      font-size: clamp(2.2rem, 4.8vw, 4rem);
+      gap: 20px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      filter: brightness(1.07);
+      transform: translateY(-2px);
+    }
+
+    .opt-0 { background: var(--c-red); box-shadow: 0 6px 0 var(--c-red-dark); }
+    .opt-1 { background: var(--c-blue); box-shadow: 0 6px 0 var(--c-blue-dark); }
+    .opt-2 { background: var(--c-yellow); box-shadow: 0 6px 0 var(--c-yellow-dark); }
+    .opt-3 { background: var(--c-green); box-shadow: 0 6px 0 var(--c-green-dark); }
+
+    .opt-symbol {
+      flex-shrink: 0;
+      width: clamp(44px, 4.5vw, 64px);
+      height: clamp(44px, 4.5vw, 64px);
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+    }
+
+    .opt-key-hint {
+      position: absolute;
+      top: 6px;
+      left: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 2px 8px;
+      border-radius: 6px;
+      opacity: 0.85;
+    }
+
+    .opt-text {
+      flex: 1;
+    }
+    .options-grid.tf-mode .opt-text {
+      flex: 0;
+    }
+
+    /* Reveal states */
+    .option-btn.reveal-correct {
+      background: #16a34a !important;
+      box-shadow: 0 6px 0 #14532d, 0 0 0 5px #bbf7d0 !important;
+      opacity: 1 !important;
+      transform: scale(1.015);
+    }
+    .option-btn.reveal-wrong-picked {
+      background: #dc2626 !important;
+      box-shadow: 0 6px 0 #7f1d1d, 0 0 0 4px #fecaca !important;
+      opacity: 0.9 !important;
+    }
+    .option-btn.reveal-dim {
+      opacity: 0.28 !important;
+      filter: grayscale(0.4);
+    }
+
+    /* Slim Bottom Controls */
+    .quiz-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.95);
+      color: #2b1055;
+      font-size: 1.15rem;
+      font-weight: 900;
+      padding: 10px 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
+      min-width: 165px;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: #ffffff;
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .nav-btn.primary {
+      background: #facc15;
+      color: #1f1600;
+      box-shadow: 0 4px 0 #b45309;
+    }
+    .nav-btn.primary:hover:not(:disabled) {
+      background: #fde047;
+    }
+
+    .shortcut-hint {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.82);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .shortcut-hint, .badge-lesson { display: none; }
+      .options-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+      .question-text {
+        font-size: clamp(1.5rem, 5vw, 2.2rem);
+      }
+      .option-btn {
+        font-size: clamp(1.25rem, 4vw, 1.7rem);
+      }
+    }
+
+    /* ================= END SCREEN ================= */
+    #end-screen {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .end-card {
+      background: #ffffff;
+      color: var(--text-dark);
+      width: 100%;
+      max-width: 720px;
+      border-radius: 28px;
+      padding: 36px 34px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .end-trophy {
+      font-size: 4rem;
+      margin-bottom: 10px;
+    }
+
+    .end-card h2 {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: #3c1378;
+      margin-bottom: 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .stat-box {
+      background: #f6f4fc;
+      border: 2px solid #e7e1f5;
+      border-radius: 16px;
+      padding: 14px 10px;
+    }
+
+    .stat-num {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #3c1378;
+    }
+    .stat-box.ok .stat-num { color: #16a34a; }
+    .stat-box.bad .stat-num { color: #dc2626; }
+
+    .stat-lbl {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .end-teams {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 18px 0 24px;
+      flex-wrap: wrap;
+    }
+
+    .end-team-pill {
+      padding: 12px 24px;
+      border-radius: 14px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #fff;
+    }
+    .end-team-pill.t1 { background: var(--c-blue); }
+    .end-team-pill.t2 { background: var(--c-red); }
+
+    .end-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .end-actions button {
+      font-size: 1.2rem;
+      font-weight: 900;
+      padding: 14px 28px;
+      border-radius: 14px;
+    }
+    .btn-replay {
+      background: #26890c;
+      color: #fff;
+      box-shadow: 0 5px 0 #155c06;
+    }
+    .btn-menu {
+      background: #ede9fe;
+      color: #3c1378;
+      box-shadow: 0 5px 0 #c4b5fd;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ================= 1. SETUP SCREEN ================= -->
+    <section id="setup-screen">
+      <div class="setup-card">
+        <div class="setup-header">
+          <div class="setup-title-wrap">
+            <h1>مسابقة التربية الإسلامية — الصف العاشر</h1>
+            <p>تطبيق صفي يعمل بدون إنترنت • خط كبير وواضح للعرض المباشر على اللابتوب</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="top-icon-btn" id="setup-mute-btn" title="كتم/تشغيل الصوت">🔊 الصوت</button>
+            <button type="button" class="top-icon-btn" id="setup-fs-btn" title="ملء الشاشة (F)">⛶ ملء الشاشة</button>
+          </div>
+        </div>
+
+        <div class="setup-grid">
+          <!-- Question Type Filter -->
+          <div class="setting-group full-span">
+            <span class="setting-label">نوع الأسئلة:</span>
+            <div class="pill-row" id="type-filter-row">
+              <button type="button" class="pill-btn active" data-type="all">الكل (120 سؤالاً)</button>
+              <button type="button" class="pill-btn" data-type="mcq">اختيار من متعدد (46)</button>
+              <button type="button" class="pill-btn" data-type="tf">صح وخطأ (41)</button>
+              <button type="button" class="pill-btn" data-type="fill">أكمل الفراغ (33)</button>
+            </div>
+          </div>
+
+          <!-- Lesson Filter -->
+          <div class="setting-group">
+            <label class="setting-label" for="lesson-select">اختر الدرس:</label>
+            <select id="lesson-select" class="lesson-select">
+              <option value="all">جميع الدروس (7 دروس)</option>
+              <option value="إعجاز القرآن الكريم">إعجاز القرآن الكريم</option>
+              <option value="سورة التوبة (1–12)">سورة التوبة (1–12)</option>
+              <option value="الإيمان بالقضاء والقدر (1 و2)">الإيمان بالقضاء والقدر (1 و2)</option>
+              <option value="حديث فضائل بيت المقدس">حديث فضائل بيت المقدس</option>
+              <option value="غزوة حنين">غزوة حنين</option>
+              <option value="الفقه الإسلامي وأصوله">الفقه الإسلامي وأصوله</option>
+              <option value="أحكام التجويد (القلقلة والصفير والتفشي واللين)">أحكام التجويد (القلقلة والصفير والتفشي واللين)</option>
+            </select>
+          </div>
+
+          <!-- Timer Option -->
+          <div class="setting-group">
+            <span class="setting-label">المؤقت الزمني (اختياري):</span>
+            <div class="pill-row" id="timer-filter-row">
+              <button type="button" class="pill-btn active" data-timer="0">بدون مؤقت</button>
+              <button type="button" class="pill-btn" data-timer="15">15 ث</button>
+              <button type="button" class="pill-btn" data-timer="30">30 ث</button>
+              <button type="button" class="pill-btn" data-timer="45">45 ث</button>
+            </div>
+          </div>
+
+          <!-- Shuffle & Scoreboard Toggles -->
+          <div class="setting-group full-span" style="display:flex; flex-wrap:wrap; justify-content:space-around; gap:12px;">
+            <label class="toggle-label">
+              <input type="checkbox" id="shuffle-toggle" checked>
+              خلط الأسئلة عشوائياً
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="scoreboard-toggle" checked>
+              إظهار لوحة نقاط الفرق (فريق 1 / فريق 2)
+            </label>
+          </div>
+        </div>
+
+        <div class="start-row">
+          <div class="count-preview" id="count-preview">عدد الأسئلة المختارة: 120 سؤالاً</div>
+          <button type="button" class="btn-start" id="start-btn">ابدأ المسابقة ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. QUIZ SCREEN ================= -->
+    <section id="quiz-screen" class="hidden">
+      <!-- Slim Top Bar -->
+      <div class="quiz-topbar">
+        <div class="topbar-left">
+          <span class="badge-counter" id="q-counter">1 / 69</span>
+          <span class="badge-type" id="q-type-badge">صح وخطأ</span>
+          <span class="badge-lesson" id="q-lesson-badge">إعجاز القرآن الكريم</span>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="mini-btn" id="quiz-mute-btn" title="كتم/تشغيل الصوت">🔊</button>
+          <button type="button" class="mini-btn" id="quiz-fs-btn" title="ملء الشاشة (F)">⛶ ملء الشاشة</button>
+          <button type="button" class="mini-btn" id="back-to-menu-btn">العودة للقائمة</button>
+        </div>
+      </div>
+
+      <!-- Optional Team Scoreboard -->
+      <div class="scoreboard-strip" id="scoreboard-strip">
+        <div class="team-box team-1">
+          <span class="team-name">فريق 1</span>
+          <span class="team-score" id="score-t1">0</span>
+          <button type="button" class="team-plus" data-team="1" data-delta="1">+1</button>
+          <button type="button" class="team-minus" data-team="1" data-delta="-1">-</button>
+        </div>
+        <div class="team-box team-2">
+          <span class="team-name">فريق 2</span>
+          <span class="team-score" id="score-t2">0</span>
+          <button type="button" class="team-plus" data-team="2" data-delta="1">+1</button>
+          <button type="button" class="team-minus" data-team="2" data-delta="-1">-</button>
+        </div>
+      </div>
+
+      <!-- Optional Timer Bar -->
+      <div class="timer-wrap hidden" id="timer-wrap">
+        <div class="timer-fill" id="timer-fill"></div>
+      </div>
+
+      <!-- Giant Question Display -->
+      <main class="question-stage">
+        <div class="timer-pill hidden" id="timer-pill">30</div>
+        <div class="question-text" id="question-text">...</div>
+        <div class="feedback-banner hidden" id="feedback-banner"></div>
+      </main>
+
+      <!-- Giant Colorful Options -->
+      <div class="options-grid" id="options-grid"></div>
+
+      <!-- Slim Navigation Footer -->
+      <footer class="quiz-footer">
+        <button type="button" class="nav-btn" id="prev-btn">→ السؤال السابق</button>
+        <div class="shortcut-hint">اختصارات: الأرقام (1–4) للإجابة • Space أو Enter للتالي • F لملء الشاشة</div>
+        <button type="button" class="nav-btn primary" id="next-btn">السؤال التالي ←</button>
+      </footer>
+    </section>
+
+    <!-- ================= 3. END SCREEN ================= -->
+    <section id="end-screen" class="hidden">
+      <div class="end-card">
+        <div class="end-trophy">🏆</div>
+        <h2>انتهت المسابقة!</h2>
+        <p style="font-size:1.15rem; font-weight:700; color:#555570;">أحسنتم جميعاً، إليكم النتيجة النهائية</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="stat-total">0</div>
+            <div class="stat-lbl">إجمالي الأسئلة</div>
+          </div>
+          <div class="stat-box ok">
+            <div class="stat-num" id="stat-correct">0</div>
+            <div class="stat-lbl">إجابات صحيحة</div>
+          </div>
+          <div class="stat-box bad">
+            <div class="stat-num" id="stat-wrong">0</div>
+            <div class="stat-lbl">إجابات خاطئة</div>
+          </div>
+        </div>
+
+        <div class="end-teams hidden" id="end-teams">
+          <div class="end-team-pill t1">فريق 1: <span id="end-score-t1">0</span></div>
+          <div class="end-team-pill t2">فريق 2: <span id="end-score-t2">0</span></div>
+        </div>
+
+        <div class="end-actions">
+          <button type="button" class="btn-replay" id="replay-btn">إعادة المسابقة ↻</button>
+          <button type="button" class="btn-menu" id="end-menu-btn">العودة للإعدادات</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // FULL OFFLINE QUESTION BANK: 33 True/False + 36 Multiple Choice = 69 Total
+    // =========================================================================
+    const QUESTIONS_BANK = [
+      // === صح وخطأ (33 سؤالاً) ===
+      // Lesson: إعجاز القرآن الكريم (6)
+      { type: 'tf', lesson: 'إعجاز القرآن الكريم', q: 'المعجزة أمر خارق للعادة، مقرون بالتحدي، يظهره الله على يد نبي تأييداً لنبوته.', options: ['صحيح', 'خطأ'], answer: 0 },
+      { type: 'tf', lesson: 'إعجاز القرآن الكريم', q: 'الكرامة تكون للأولياء، والمعجزة خاصة بالأنبياء.', options: ['صحيح', 'خطأ'], answer: 0 },
+      { type: 'tf', lesson: 'إعجاز القرآن الكريم', q: 'معجزة النبي ﷺ كانت مادية تُدرك بالحس والمشاهدة فقط، وليست فكرية.', options: ['صحيح', 'خطأ'], answer: 1 },
+      { type: 'tf', lesson: 'إعجاز القرآن الكريم', q: 'معجزة القرآن الكريم معجزة خالدة وباقية لجميع الناس.', options: ['صحيح', 'خطأ'], answer: 0 },
+      { type: 'tf', lesson: 'إعجاز القرآن الكريم', q: 'الإعجاز البياني للقرآن الكريم يتعلق بفصاحة اللغة وبلاغتها وأسلوبها.', options: ['صحيح', 'خطأ'], answer: 0 },
+      { type: 'tf', lesson: 'إعجاز القرآن الكريم', q: 'قوله تعالى: ﴿سَيُهْزَمُ الْجَمْعُ وَيُوَلُّونَ الدُّبُرَ﴾ مثال على الإعجاز الغيبي.', options: ['صحيح', 'خطأ'], answer: 0 },
+
+      // Lesson: سورة التوبة (1–12) (4)
+      { type: 'tf', lesson: 'سورة التوبة (1–12)', q: 'سورة التوبة هي السورة الوحيدة التي تخلو من البسملة في مطلعها.', options: ['صحيح', 'خطأ'], answer: 0 },
+      { type: 'tf', lesson: 'سورة التوبة (1–12)', q: 'نزلت سورة التوبة بعد عودة النبي ﷺ من غزوة حنين.', options: ['صحيح', 'خطأ'], answer: 1 },
+      { type: 'tf', lesson: 'سورة التوبة (1–12)', q: 'المقصود بـ «يَوْمَ الْحَجِّ الْأَكْبَرِ» في الآيات هو يوم عيد الفطر.', options: ['صحيح', 'خطأ'], answer: 1 },
+      { type: 'tf', lesson: 'سورة التوبة (1–12)', q: 'الدافع الرئيس لمحافظة المسلمين على العهود والمواثيق هو تقوى الله تعالى.', options: ['صحيح', 'خطأ'], answer: 0 },
+
+      // Lesson: الإيمان بالقضاء والقدر (1 و2) (8)
+      { type: 'tf', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'القضاء هو حكم الله تعالى في الأشياء وإيجاده لها حسب علمه وإرادته.', options: ['صحيح', 'خطأ'], answer: 0 },
+      { type: 'tf', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'القدر هو علم الله تعالى وإرادته أزلاً بالأشياء قبل حدوثها.', options: ['صحيح', 'خطأ'], answer: 0 },
+      { type: 'tf', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'الإيمان بالقدر يعني أن الإنسان مجبور على جميع أفعاله ولا يملك الاختيار.', options: ['صحيح', 'خطأ'], answer: 1 },
+      { type: 'tf', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'العلم الإلهي المسبق بالأشياء يلغي حرية الإنسان في اختيار أعماله.', options: ['صحيح', 'خطأ'], answer: 1 },
+      { type: 'tf', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'الأخذ بالأسباب يتعارض مع الإيمان بالقضاء والقدر ولا يُعدّ من مقتضياته.', options: ['صحيح', 'خطأ'], answer: 1 },
+      { type: 'tf', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'الأفعال اللاإرادية كاللون والطول والموت لا يُحاسب عليها الإنسان.', options: ['صحيح', 'خطأ'], answer: 0 },
+      { type: 'tf', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'الاحتجاج بالقدر لتبرير ارتكاب المعاصي والظلم احتجاج صحيح شرعاً.', options: ['صحيح', 'خطأ'], answer: 1 },
+      { type: 'tf', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'من آثار الإيمان بالقدر التحرر من الأوهام والخرافات كالتشاؤم من الريح أو الأصوات.', options: ['صحيح', 'خطأ'], answer: 0 },
+
+      // Lesson: حديث فضائل بيت المقدس (4)
+      { type: 'tf', lesson: 'حديث فضائل بيت المقدس', q: 'راوي حديث «لا تزال طائفة من أمتي على الحق...» هو الصحابي أبو أمامة الباهلي رضي الله عنه.', options: ['صحيح', 'خطأ'], answer: 0 },
+      { type: 'tf', lesson: 'حديث فضائل بيت المقدس', q: 'المسجد الأقصى هو ثاني مسجد وُضع في الأرض بعد المسجد الحرام.', options: ['صحيح', 'خطأ'], answer: 0 },
+      { type: 'tf', lesson: 'حديث فضائل بيت المقدس', q: 'كان المسجد الأقصى قبلة المسلمين الأولى، وهو أحد المساجد الثلاثة التي تُشدّ إليها الرحال.', options: ['صحيح', 'خطأ'], answer: 0 },
+      { type: 'tf', lesson: 'حديث فضائل بيت المقدس', q: 'العهدة العمرية تُعدّ من أبرز مظاهر الارتباط السياسي للمسلمين ببيت المقدس.', options: ['صحيح', 'خطأ'], answer: 0 },
+
+      // Lesson: غزوة حنين (6)
+      { type: 'tf', lesson: 'غزوة حنين', q: 'وقعت غزوة حنين في السنة الثامنة للهجرة بين قبيلتي هوازن وثقيف والمسلمين.', options: ['صحيح', 'خطأ'], answer: 0 },
+      { type: 'tf', lesson: 'غزوة حنين', q: 'كان سبب غزوة حنين استعداد قبيلتي هوازن وثقيف لمحاربة المسلمين.', options: ['صحيح', 'خطأ'], answer: 0 },
+      { type: 'tf', lesson: 'غزوة حنين', q: 'قائد جيش المشركين في غزوة حنين هو مالك بن عوف.', options: ['صحيح', 'خطأ'], answer: 0 },
+      { type: 'tf', lesson: 'غزوة حنين', q: 'كان عدد جيش المسلمين في غزوة حنين عشرة آلاف مقاتل فقط.', options: ['صحيح', 'خطأ'], answer: 1 },
+      { type: 'tf', lesson: 'غزوة حنين', q: 'ثبت النبي ﷺ في المعركة رغم اضطراب بعض المسلمين في بدايتها.', options: ['صحيح', 'خطأ'], answer: 0 },
+      { type: 'tf', lesson: 'غزوة حنين', q: 'فرّ أغلب المشركين بعد الهزيمة في حنين إلى خيبر، ولم يحاصرها النبي ﷺ.', options: ['صحيح', 'خطأ'], answer: 1 },
+
+      // Lesson: الفقه الإسلامي وأصوله (5)
+      { type: 'tf', lesson: 'الفقه الإسلامي وأصوله', q: 'الفقه هو العلم بالأحكام الشرعية العملية المكتسبة من الأدلة التفصيلية.', options: ['صحيح', 'خطأ'], answer: 0 },
+      { type: 'tf', lesson: 'الفقه الإسلامي وأصوله', q: 'أصول الفقه هي القواعد التي يتوصل بها الفقيه إلى استنباط الأحكام الشرعية.', options: ['صحيح', 'خطأ'], answer: 0 },
+      { type: 'tf', lesson: 'الفقه الإسلامي وأصوله', q: 'يبحث علم الفقه في القواعد العامة لاستنباط الأحكام، بينما يبحث أصول الفقه في الأحكام الجزئية.', options: ['صحيح', 'خطأ'], answer: 1 },
+      { type: 'tf', lesson: 'الفقه الإسلامي وأصوله', q: 'نشأ علم الفقه وأصوله مرتبطاً بعضهما ببعض منذ عصر النبوة.', options: ['صحيح', 'خطأ'], answer: 0 },
+      { type: 'tf', lesson: 'الفقه الإسلامي وأصوله', q: 'ألّف الإمام الشافعي كتاب «الأم» في الفقه وكتاب «الرسالة» في أصول الفقه.', options: ['صحيح', 'خطأ'], answer: 0 },
+
+      // === اختيار من متعدد (36 سؤالاً) ===
+      // Lesson: إعجاز القرآن الكريم (6)
+      { type: 'mcq', lesson: 'إعجاز القرآن الكريم', q: 'أي مما يأتي يُعدّ من وجوه الإعجاز القرآني؟', options: ['الإعجاز البياني', 'الإعجاز التاريخي فقط', 'الإعجاز الأدبي فقط', 'الإعجاز القصصي فقط'], answer: 0 },
+      { type: 'mcq', lesson: 'إعجاز القرآن الكريم', q: 'أيٌّ من الآتي يميز المعجزة عن الكرامة؟', options: ['أنها خاصة بالأولياء', 'أنها مقرونة بالتحدي وبدعوى النبوة', 'أنها لا تعود بالنفع', 'أنها يجب أن تكون خفية'], answer: 1 },
+      { type: 'mcq', lesson: 'إعجاز القرآن الكريم', q: 'ما نوع الإعجاز في قوله تعالى: ﴿بَلَى قَادِرِينَ عَلَى أَنْ نُسَوِّيَ بَنَانَهُ﴾؟', options: ['تشريعي', 'غيبي', 'علمي', 'تاريخي'], answer: 2 },
+      { type: 'mcq', lesson: 'إعجاز القرآن الكريم', q: 'أيٌّ من الآتي مثال على الإعجاز الغيبي؟', options: ['فصاحة القرآن', 'الإخبار عن هزيمة المشركين يوم بدر قبل وقوعها', 'أحكام الميراث', 'تنظيم المعاملات'], answer: 1 },
+      { type: 'mcq', lesson: 'إعجاز القرآن الكريم', q: 'واحدة من الآتية ليست من مزايا التشريعات القرآنية:', options: ['اليسر', 'الشمول', 'الربانية', 'الجمود'], answer: 3 },
+      { type: 'mcq', lesson: 'إعجاز القرآن الكريم', q: 'الموضوع الرئيس للإعجاز البياني هو:', options: ['الإخبار بالغيب', 'اللغة والنظم', 'العلوم الكونية', 'القوانين الوضعية'], answer: 1 },
+
+      // Lesson: سورة التوبة (1–12) (7)
+      { type: 'mcq', lesson: 'سورة التوبة (1–12)', q: 'ما السورة الوحيدة التي لا تبدأ بالبسملة؟', options: ['الأنفال', 'التوبة', 'الممتحنة', 'الفتح'], answer: 1 },
+      { type: 'mcq', lesson: 'سورة التوبة (1–12)', q: 'في أي سنة نزلت سورة التوبة؟', options: ['السادسة للهجرة', 'السابعة للهجرة', 'الثامنة للهجرة', 'التاسعة للهجرة'], answer: 3 },
+      { type: 'mcq', lesson: 'سورة التوبة (1–12)', q: 'من الصحابي الذي أرسله النبي ﷺ ليعلن البراءة من المشركين؟', options: ['عمر بن الخطاب', 'عثمان بن عفان', 'علي بن أبي طالب', 'خالد بن الوليد'], answer: 2 },
+      { type: 'mcq', lesson: 'سورة التوبة (1–12)', q: 'ما المقصود بيوم الحج الأكبر؟', options: ['يوم عرفة', 'يوم النحر', 'يوم التروية', 'يوم عيد الفطر'], answer: 1 },
+      { type: 'mcq', lesson: 'سورة التوبة (1–12)', q: 'مدة عهد الأمان للمشرك الذي ليس بينه وبين المسلمين عهد هي:', options: ['ثلاثة أشهر', 'أربعة أشهر', 'ستة أشهر', 'سنة كاملة'], answer: 1 },
+      { type: 'mcq', lesson: 'سورة التوبة (1–12)', q: 'العهد المقصود في قوله تعالى: ﴿أَلَا تُقَاتِلُونَ قَوْمًا نَكَثُوا أَيْمَانَهُمْ﴾ هو:', options: ['حلف الفضول', 'صلح الحديبية', 'بيعة العقبة', 'صحيفة المدينة'], answer: 1 },
+      { type: 'mcq', lesson: 'سورة التوبة (1–12)', q: 'ما الدافع الرئيس لوفاء المسلمين بعهودهم؟', options: ['الخوف من الناس', 'المصلحة الدنيوية', 'تقوى الله تعالى', 'تجنب المشكلات فقط'], answer: 2 },
+
+      // Lesson: الإيمان بالقضاء والقدر (1 و2) (7)
+      { type: 'mcq', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'ما المقصود بالقضاء؟', options: ['علم الله السابق فقط', 'حكم الله في الأشياء وإيجاده لها حسب علمه وإرادته', 'اختيار الإنسان فقط', 'معرفة المستقبل'], answer: 1 },
+      { type: 'mcq', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'ما المقصود بالقدر؟', options: ['علم الله وإرادته الأزلية بالأشياء قبل حدوثها', 'حكم القاضي', 'إجبار الإنسان', 'معرفة الإنسان بما سيحدث'], answer: 0 },
+      { type: 'mcq', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'الدليل القرآني المباشر على وجوب الإيمان بما كُتب في الدرس هو:', options: ['﴿قُلْ لَنْ يُصِيبَنَا إِلَّا مَا كَتَبَ اللَّهُ لَنَا﴾', '﴿وَلِلَّهِ الْمَشْرِقُ وَالْمَغْرِبُ﴾', '﴿إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ﴾', '﴿فَاسْتَبِقُوا الْخَيْرَاتِ﴾'], answer: 0 },
+      { type: 'mcq', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'أيٌّ مما يأتي يدل على الأخذ بالأسباب؟', options: ['ترك الدراسة', 'ترك العلاج', 'الاجتهاد في الدراسة لتحقيق النجاح', 'عدم الاستعداد'], answer: 2 },
+      { type: 'mcq', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'ما الذي يدل على رحمة الله بالإنسان في باب القدر؟', options: ['كشف الغيب كاملاً', 'إخفاء الغيب', 'إجباره على المعصية', 'إلغاء الثواب'], answer: 1 },
+      { type: 'mcq', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'محل الثواب والعقاب يوم القيامة هو:', options: ['تاريخ الميلاد', 'لون البشرة', 'العمل الإرادي', 'الحوادث العارضة'], answer: 2 },
+      { type: 'mcq', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'العبارة غير الصحيحة مما يأتي هي:', options: ['في الريح خير', 'يُستعاذ بالله من شرها', 'يجوز سبّ الريح', 'كل شيء بقدر الله'], answer: 2 },
+
+      // Lesson: حديث فضائل بيت المقدس (4)
+      { type: 'mcq', lesson: 'حديث فضائل بيت المقدس', q: 'ما المسجد الذي يُعدّ ثاني مسجد وُضع في الأرض؟', options: ['النبوي', 'الأقصى', 'قباء', 'الحرام'], answer: 1 },
+      { type: 'mcq', lesson: 'حديث فضائل بيت المقدس', q: 'ما المقصود بالأرض المباركة في قوله تعالى: ﴿الَّتِي بَارَكْنَا فِيهَا لِلْعَالَمِينَ﴾؟', options: ['مكة المكرمة', 'المدينة المنورة', 'بيت المقدس', 'العراق'], answer: 2 },
+      { type: 'mcq', lesson: 'حديث فضائل بيت المقدس', q: 'أيٌّ من الآتي يدل على الارتباط العقدي للمسلمين ببيت المقدس؟', options: ['العهدة العمرية', 'الإسراء والمعراج', 'العقارات الوقفية', 'المباني الأثرية'], answer: 1 },
+      { type: 'mcq', lesson: 'حديث فضائل بيت المقدس', q: 'ثالث المساجد التي تُشدّ إليها الرحال هو:', options: ['قباء', 'المسجد الأقصى', 'الفتح', 'النبوي'], answer: 1 },
+
+      // Lesson: غزوة حنين (6)
+      { type: 'mcq', lesson: 'غزوة حنين', q: 'وقعت غزوة حنين في:', options: ['السنة السادسة للهجرة', 'السنة السابعة', 'السنة الثامنة', 'السنة التاسعة'], answer: 2 },
+      { type: 'mcq', lesson: 'غزوة حنين', q: 'من القبائل التي استعدت لمحاربة المسلمين في غزوة حنين؟', options: ['قريش وكنانة', 'هوازن وثقيف', 'الأوس والخزرج', 'غطفان وتميم'], answer: 1 },
+      { type: 'mcq', lesson: 'غزوة حنين', q: 'من قائد جيش المشركين في غزوة حنين؟', options: ['أبو سفيان', 'خالد بن الوليد', 'مالك بن عوف', 'عمرو بن العاص'], answer: 2 },
+      { type: 'mcq', lesson: 'غزوة حنين', q: 'قول بعض المسلمين «لن نغلب اليوم من قلة» يدل على:', options: ['الخوف', 'الاغترار بالكثرة', 'التواضع', 'الانسحاب'], answer: 1 },
+      { type: 'mcq', lesson: 'غزوة حنين', q: 'معنى قول الأنصار: «رضينا برسول الله قسماً وحظاً»:', options: ['الاعتراض على الغنائم', 'طلب المزيد', 'محبتهم ورضاهم بالنبي ﷺ', 'ترك الجهاد'], answer: 2 },
+      { type: 'mcq', lesson: 'غزوة حنين', q: 'دعا النبي ﷺ لأهل الطائف بعد انصرافه قائلاً:', options: ['«اللهم أهلكهم»', '«اللهم اهدِ ثقيفاً»', '«اللهم شتت شملهم»', '«اللهم لا تبارك لهم»'], answer: 1 },
+
+      // Lesson: الفقه الإسلامي وأصوله (6)
+      { type: 'mcq', lesson: 'الفقه الإسلامي وأصوله', q: 'ما المقصود بأصول الفقه؟', options: ['العلم بالأحكام العملية', 'القواعد التي يتوصل بها الفقيه لاستنباط الأحكام', 'التاريخ الإسلامي', 'السيرة النبوية'], answer: 1 },
+      { type: 'mcq', lesson: 'الفقه الإسلامي وأصوله', q: 'من إمام المذهب المالكي؟', options: ['أبو حنيفة', 'أحمد بن حنبل', 'مالك بن أنس', 'الشافعي'], answer: 2 },
+      { type: 'mcq', lesson: 'الفقه الإسلامي وأصوله', q: 'أين وُلد الإمام الشافعي؟', options: ['مكة', 'غزة', 'بغداد', 'المدينة المنورة'], answer: 1 },
+      { type: 'mcq', lesson: 'الفقه الإسلامي وأصوله', q: 'من أشهر مؤلفات الإمام أحمد بن حنبل:', options: ['الموطأ', 'الأم', 'المسند', 'الرسالة'], answer: 2 },
+      { type: 'mcq', lesson: 'الفقه الإسلامي وأصوله', q: 'القائل: «الناس عيال في الفقه على أبي حنيفة» هو:', options: ['مالك بن أنس', 'أحمد بن حنبل', 'الشافعي', 'الطبري'], answer: 2 },
+      { type: 'mcq', lesson: 'الفقه الإسلامي وأصوله', q: 'أقدم المذاهب الأربعة تسلسلاً زمنياً بحسب الدرس هو:', options: ['المالكي', 'الشافعي', 'الحنفي', 'الحنبلي'], answer: 2 },
+
+      // === أحكام التجويد: صح وخطأ (8 أسئلة) ===
+      { type: 'tf', lesson: 'أحكام التجويد (القلقلة والصفير والتفشي واللين)', q: 'القلقلة هي اهتزاز صوت الحرف في مخرجه ليظهر ظهوراً كاملاً فيُسمع له نبرة قوية.', options: ['صحيح', 'خطأ'], answer: 0, note: 'القلقلة نبرة قوية في مخرج الحرف الساكن.' },
+      { type: 'tf', lesson: 'أحكام التجويد (القلقلة والصفير والتفشي واللين)', q: 'تقع القلقلة الصغرى عندما يكون حرف القلقلة ساكناً في آخر الكلمة عند الوقف.', options: ['صحيح', 'خطأ'], answer: 1, note: 'القلقلة الصغرى في وسط الكلمة أو آخرها عند الوصل؛ أما عند الوقف فكبرى.' },
+      { type: 'tf', lesson: 'أحكام التجويد (القلقلة والصفير والتفشي واللين)', q: 'حرف (ج) له صفة التفشي مثل حرف الشين.', options: ['صحيح', 'خطأ'], answer: 1, note: 'التفشي خاص بحرف الشين (ش)، أما الجيم فشديد مجهور.' },
+      { type: 'tf', lesson: 'أحكام التجويد (القلقلة والصفير والتفشي واللين)', q: 'التفشي: هو صوت زائد يخرج من بين الشفتين يصاحب حرف السين.', options: ['صحيح', 'خطأ'], answer: 1, note: 'هذا تعريف الصفير، أما التفشي فهو انتشار الهواء داخل الفم في (ش).' },
+      { type: 'tf', lesson: 'أحكام التجويد (القلقلة والصفير والتفشي واللين)', q: 'سُمّيت أحرف الصفير بهذا الاسم لأن لها صوتاً يشبه صوت الطائر.', options: ['صحيح', 'خطأ'], answer: 0, note: 'حروف الصفير: ص، س، ز.' },
+      { type: 'tf', lesson: 'أحكام التجويد (القلقلة والصفير والتفشي واللين)', q: 'الواو الساكنة المكسور ما قبلها هي إحدى حرفي صفة اللين.', options: ['صحيح', 'خطأ'], answer: 1, note: 'حرفا اللين هما الواو والياء الساكنتان المفتوح ما قبلهما.' },
+      { type: 'tf', lesson: 'أحكام التجويد (القلقلة والصفير والتفشي واللين)', q: 'حروف الصفير ثلاثة وهي: (ص، س، ز).', options: ['صحيح', 'خطأ'], answer: 0, note: 'تخرج بحدّة نتيجة مرورها في مجرى ضيّق.' },
+      { type: 'tf', lesson: 'أحكام التجويد (القلقلة والصفير والتفشي واللين)', q: 'من الأخطاء الشائعة اقتراب نطق حرف الصاد من الزاي إذا جاء بعده حرف الدال، مثل: (يصدر).', options: ['صحيح', 'خطأ'], answer: 0, note: 'يُحذر من خلط الصاد بالزاي في نحو: يصدر.' },
+
+      // === أحكام التجويد: اختيار من متعدد (10 أسئلة) ===
+      { type: 'mcq', lesson: 'أحكام التجويد (القلقلة والصفير والتفشي واللين)', q: 'العبارة التي تجمع حروف القلقلة هي:', options: ['خص ضغط قظ', 'أجد قط بكت', 'قطب جد', 'لن عمر'], answer: 2, note: 'حروف القلقلة مجموعة في: قُطب جَدّ.' },
+      { type: 'mcq', lesson: 'أحكام التجويد (القلقلة والصفير والتفشي واللين)', q: 'تتمثل القلقلة في:', options: ['الاهتزاز', 'التشديد', 'الإطالة', 'السكون'], answer: 0, note: 'القلقلة اهتزاز صوت الحرف في مخرجه.' },
+      { type: 'mcq', lesson: 'أحكام التجويد (القلقلة والصفير والتفشي واللين)', q: 'نوع القلقلة في قوله تعالى: ﴿بَطْشَ﴾ و﴿يُبْدِئُ﴾ هو:', options: ['قلقلة كبرى', 'قلقلة صغرى', 'صفير', 'لين'], answer: 1, note: 'لأن حرف القلقلة ساكن في وسط الكلمة.' },
+      { type: 'mcq', lesson: 'أحكام التجويد (القلقلة والصفير والتفشي واللين)', q: 'نوع القلقلة في قوله تعالى: ﴿لَشَدِيدٌ﴾ و﴿الْوَدُودُ﴾ و﴿الْمَجِيدُ﴾ و﴿يُرِيدُ﴾ عند الوقف هو:', options: ['قلقلة كبرى', 'قلقلة صغرى', 'تفشي', 'مد طبيعي'], answer: 0, note: 'لأن الوقف يسكن الحرف الأخير فتكون قلقلة كبرى.' },
+      { type: 'mcq', lesson: 'أحكام التجويد (القلقلة والصفير والتفشي واللين)', q: 'الحرف الوحيد الذي يتصف بصفة التفشي هو:', options: ['السين (س)', 'الشين (ش)', 'الجيم (ج)', 'الصاد (ص)'], answer: 1, note: 'التفشي صفة لازمة لحرف الشين.' },
+      { type: 'mcq', lesson: 'أحكام التجويد (القلقلة والصفير والتفشي واللين)', q: 'معنى صفة «التفشي» هو:', options: ['إخراج الحرف بسهولة ويسر', 'انتشار الهواء داخل الفم عند النطق بالحرف', 'صوت يشبه صوت الطائر', 'اهتزاز الحرف في مخرجه'], answer: 1, note: 'التفشي انتشار الهواء في الفم عند نطق الشين.' },
+      { type: 'mcq', lesson: 'أحكام التجويد (القلقلة والصفير والتفشي واللين)', q: 'معنى صفة «اللين» هو:', options: ['إخراج الحرف بسهولة ويسر دون كلفة على اللسان', 'انتشار الهواء داخل الفم', 'حدة في صوت الحرف', 'تشديد الحرف في آخر الكلمة'], answer: 0, note: 'اللين سهولة النطق دون كلفة.' },
+      { type: 'mcq', lesson: 'أحكام التجويد (القلقلة والصفير والتفشي واللين)', q: 'حرفا اللين هما الواو والياء:', options: ['المتحركتان', 'الساكنتان المفتوح ما قبلهما غير المدّيتين', 'الساكنتان المكسور ما قبلهما', 'المشددتان'], answer: 1, note: 'مثل: خَوف، بَيت.' },
+      { type: 'mcq', lesson: 'أحكام التجويد (القلقلة والصفير والتفشي واللين)', q: 'ما الخطأ الشائع عند النطق بكلمة (اسجدوا) أو (مسجد)؟', options: ['إخفاء حرف السين', 'اقتراب نطق حرف السين من الزاي لوقوع الجيم بعده', 'تفخيم حرف الجيم', 'إعطاء السين صفة التفشي'], answer: 1, note: 'يجب تخليص السين من شائبة الزاي.' },
+      { type: 'mcq', lesson: 'أحكام التجويد (القلقلة والصفير والتفشي واللين)', q: 'ما الخطأ الشائع عند النطق بحرف الجيم (ج)؟', options: ['نطقه كحرف الزاي', 'إعطاؤه صفة الصفير', 'إعطاؤه صفة التفشي وهو حرف شديد مجهور', 'قلقلته في وسط الكلمة'], answer: 2, note: 'الجيم شديد مجهور وليس متفشياً.' },
+
+      // === أكمل الفراغ (33 سؤالاً) ===
+      // 1. إعجاز القرآن الكريم (6 أسئلة)
+      { type: 'fill', lesson: 'إعجاز القرآن الكريم', q: 'الكرامات تكون للأولياء، بينما المعجزات خاصة بـ ..........', answers: ['الأنبياء'] },
+      { type: 'fill', lesson: 'إعجاز القرآن الكريم', q: 'من أهم وجوه الإعجاز القرآني: الإعجاز ..........، والإعجاز ..........، والإعجاز ..........، والإعجاز ..........', answers: ['البياني', 'الغيبي', 'العلمي', 'التشريعي'] },
+      { type: 'fill', lesson: 'إعجاز القرآن الكريم', q: 'المعجزة تكون مقرونة بالتحدي وبدعوى ..........', answers: ['النبوة'] },
+      { type: 'fill', lesson: 'إعجاز القرآن الكريم', q: 'من ميزات القرآن الكريم أنه معجزة .......... تخاطب العقل والقلب.', answers: ['فكرية'] },
+      { type: 'fill', lesson: 'إعجاز القرآن الكريم', q: 'يُقصد بالإعجاز التشريعي سموّ التشريعات القرآنية و..........', answers: ['شمولها'] },
+      { type: 'fill', lesson: 'إعجاز القرآن الكريم', q: 'أشار القرآن إلى كروية الأرض ودورانها في قوله تعالى: ﴿يُكَوِّرُ اللَّيْلَ عَلَى النَّهَارِ وَيُكَوِّرُ النَّهَارَ عَلَى ..........﴾.', answers: ['الليل'] },
+
+      // 2. سورة التوبة (1–12) (6 أسئلة)
+      { type: 'fill', lesson: 'سورة التوبة (1–12)', q: 'سورة التوبة سورة ..........، وعدد آياتها .......... آية، ونزلت في السنة .......... للهجرة.', answers: ['مدنية', '129', 'التاسعة'] },
+      { type: 'fill', lesson: 'سورة التوبة (1–12)', q: 'معنى «فَسِيحُوا» في الآية الأولى هو ..........، ومعنى «انْسَلَخَ» هو ..........', answers: ['فسيروا', 'انقضى'] },
+      { type: 'fill', lesson: 'سورة التوبة (1–12)', q: 'معنى «لم ينقصوكم شيئاً»: لم يخالفوا شرطاً من شروط ..........', answers: ['المعاهدة'] },
+      { type: 'fill', lesson: 'سورة التوبة (1–12)', q: 'أرسل النبي ﷺ أبا بكر ليحج بالناس، وأرسل .......... ليؤذن فيهم يوم الحج الأكبر.', answers: ['علياً رضي الله عنه'] },
+      { type: 'fill', lesson: 'سورة التوبة (1–12)', q: 'مدة الأمان التي أُعطيت للمشركين الذين لا عهد لهم هي .......... أشهر.', answers: ['أربعة'] },
+      { type: 'fill', lesson: 'سورة التوبة (1–12)', q: 'مصير المشركين بعد إعلان عداوتهم إما .......... الصادقة، وإما .......... بعد نقض العهود.', answers: ['التوبة', 'القتال'] },
+
+      // 3. الإيمان بالقضاء والقدر (1 و2) (6 أسئلة)
+      { type: 'fill', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'الإيمان بالقضاء والقدر ركن من أركان .......... الستة.', answers: ['الإيمان'] },
+      { type: 'fill', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'أشار .......... على النبي ﷺ بحفر الخندق حول المدينة.', answers: ['سلمان الفارسي'] },
+      { type: 'fill', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'قال النبي ﷺ للرجل الذي سأل عن ناقته: «..........، و..........».', answers: ['اعقلها', 'توكل'] },
+      { type: 'fill', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'من أراد النجاح فلا بد له من .......... و..........', answers: ['الدراسة', 'الجد'] },
+      { type: 'fill', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'تنقسم الأفعال الصادرة عن الإنسان إلى أفعال إرادية وأفعال ..........', answers: ['لا إرادية'] },
+      { type: 'fill', lesson: 'الإيمان بالقضاء والقدر (1 و2)', q: 'الإيمان بالقدر يدفع المسلم إلى الرضا والصبر عند .......... والمصائب، ومن صور التشاؤم التي حاربها الدرس سبّ الدهر وسبّ ..........', answers: ['الابتلاءات', 'الريح'] },
+
+      // 4. حديث فضائل بيت المقدس (5 أسئلة)
+      { type: 'fill', lesson: 'حديث فضائل بيت المقدس', q: 'المسجد الأقصى هو أولى .......... المسلمين، ومن فضائله حلول .......... فيه.', answers: ['القبلتين', 'البركة'] },
+      { type: 'fill', lesson: 'حديث فضائل بيت المقدس', q: 'أُسري بالنبي ﷺ من المسجد .......... إلى المسجد ..........، وصلى بالأنبياء إماماً فيه.', answers: ['الحرام', 'الأقصى'] },
+      { type: 'fill', lesson: 'حديث فضائل بيت المقدس', q: 'المدة بين بناء المسجد الحرام والمسجد الأقصى في حديث أبي ذر هي .......... سنة.', answers: ['أربعين'] },
+      { type: 'fill', lesson: 'حديث فضائل بيت المقدس', q: 'صلى المسلمون تجاه بيت المقدس بعد الهجرة .......... شهراً قبل تحويل القبلة.', answers: ['ستة عشر'] },
+      { type: 'fill', lesson: 'حديث فضائل بيت المقدس', q: 'تبلغ مساحة المسجد الأقصى المبارك .......... دونماً.', answers: ['144'] },
+
+      // 5. غزوة حنين (5 أسئلة)
+      { type: 'fill', lesson: 'غزوة حنين', q: 'كان عدد المسلمين الذين خرجوا من المدينة لفتح مكة .......... آلاف مقاتل، وانضم إليهم .......... مقاتل من أهل مكة.', answers: ['عشرة', 'ألفان'] },
+      { type: 'fill', lesson: 'غزوة حنين', q: 'أمر النبي ﷺ .......... أن ينادي في الناس يوم حنين لأنه كان جهوري الصوت.', answers: ['العباس بن عبد المطلب'] },
+      { type: 'fill', lesson: 'غزوة حنين', q: 'نزلت السكينة على رسول الله ﷺ وعلى ..........', answers: ['المؤمنين'] },
+      { type: 'fill', lesson: 'غزوة حنين', q: 'استمر حصار المسلمين للطائف نحو .......... يوماً.', answers: ['عشرين'] },
+      { type: 'fill', lesson: 'غزوة حنين', q: 'من الصحابيات اللواتي شاركن في غزوة حنين .......... زوجة أبي طلحة رضي الله عنها.', answers: ['أم سليم'] },
+
+      // 6. الفقه الإسلامي وأصوله (5 أسئلة)
+      { type: 'fill', lesson: 'الفقه الإسلامي وأصوله', q: 'أصول الفقه هي القواعد و.......... التي يتوصل بها الفقيه إلى استنباط الأحكام.', answers: ['الأسس'] },
+      { type: 'fill', lesson: 'الفقه الإسلامي وأصوله', q: 'من المذاهب الفقهية الأربعة: الحنفي والمالكي والشافعي و..........', answers: ['الحنبلي'] },
+      { type: 'fill', lesson: 'الفقه الإسلامي وأصوله', q: 'إمام المذهب الحنفي هو .......... بن ثابت، ومن تلاميذه أبو يوسف صاحب كتاب ..........، ومحمد بن الحسن صاحب كتاب الأصل.', answers: ['النعمان', 'الخراج'] },
+      { type: 'fill', lesson: 'الفقه الإسلامي وأصوله', q: 'من أشهر مؤلفات الإمام مالك كتاب .......... في الحديث الشريف.', answers: ['الموطأ'] },
+      { type: 'fill', lesson: 'الفقه الإسلامي وأصوله', q: 'توفي الإمام الشافعي في .......... سنة .......... هـ.', answers: ['مصر', '204'] }
+    ];
+
+    // =========================================================================
+    // APP STATE
+    // =========================================================================
+    const state = {
+      filterType: 'all',      // 'all' | 'mcq' | 'tf' | 'fill'
+      filterLesson: 'all',
+      timerSeconds: 0,        // 0 | 15 | 30 | 45
+      shuffle: true,
+      showScoreboard: true,
+      muted: false,
+
+      activeQuestions: [],
+      currentIndex: 0,
+      userAnswers: [],        // stores selected index, 'fill-revealed', 'fill-correct', 'fill-wrong', 'timeout', or null
+      fillRevealed: [],       // tracks whether a fill-in-the-blank answer is shown
+      teamScores: { 1: 0, 2: 0 },
+      timerInterval: null,
+      timeLeft: 0
+    };
+
+    // =========================================================================
+    // OFFLINE WEB AUDIO API SOUND EFFECTS
+    // =========================================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, startOffset, duration, type = 'sine', gainVal = 0.14) {
+      if (state.muted) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + startOffset);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + startOffset);
+        gain.gain.exponentialRampToValueAtTime(gainVal, ctx.currentTime + startOffset + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startOffset + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + startOffset);
+        osc.stop(ctx.currentTime + startOffset + duration + 0.02);
+      } catch (e) {
+        // Ignore audio errors if blocked by browser policy
+      }
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 0, 0.14, 'triangle', 0.18);   // C5
+      playTone(659.25, 0.10, 0.16, 'triangle', 0.18); // E5
+      playTone(783.99, 0.20, 0.28, 'triangle', 0.20); // G5
+    }
+
+    function playWrongSound() {
+      playTone(260, 0, 0.18, 'sawtooth', 0.10);
+      playTone(195, 0.15, 0.28, 'sawtooth', 0.10);
+    }
+
+    function playTickSound() {
+      playTone(880, 0, 0.06, 'sine', 0.07);
+    }
+
+    // =========================================================================
+    // DOM REFERENCES
+    // =========================================================================
+    const setupScreen = document.getElementById('setup-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const endScreen = document.getElementById('end-screen');
+
+    const lessonSelect = document.getElementById('lesson-select');
+    const shuffleToggle = document.getElementById('shuffle-toggle');
+    const scoreboardToggle = document.getElementById('scoreboard-toggle');
+    const countPreview = document.getElementById('count-preview');
+
+    const qCounter = document.getElementById('q-counter');
+    const qTypeBadge = document.getElementById('q-type-badge');
+    const qLessonBadge = document.getElementById('q-lesson-badge');
+    const scoreboardStrip = document.getElementById('scoreboard-strip');
+    const timerWrap = document.getElementById('timer-wrap');
+    const timerFill = document.getElementById('timer-fill');
+    const timerPill = document.getElementById('timer-pill');
+    const questionText = document.getElementById('question-text');
+    const feedbackBanner = document.getElementById('feedback-banner');
+    const optionsGrid = document.getElementById('options-grid');
+
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function getFilteredQuestions() {
+      return QUESTIONS_BANK.filter(item => {
+        const matchType = state.filterType === 'all' || item.type === state.filterType;
+        const matchLesson = state.filterLesson === 'all' || item.lesson === state.filterLesson;
+        return matchType && matchLesson;
+      });
+    }
+
+    function updateCountPreview() {
+      const n = getFilteredQuestions().length;
+      countPreview.textContent = `عدد الأسئلة المختارة: ${n} سؤال`;
+      document.getElementById('start-btn').disabled = n === 0;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+
+    function updateMuteButtons() {
+      document.getElementById('setup-mute-btn').textContent = state.muted ? '🔇 صامت' : '🔊 الصوت';
+      document.getElementById('quiz-mute-btn').textContent = state.muted ? '🔇' : '🔊';
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (state.timerSeconds <= 0) {
+        timerWrap.classList.add('hidden');
+        timerPill.classList.add('hidden');
+        return;
+      }
+
+      timerWrap.classList.remove('hidden');
+      timerPill.classList.remove('hidden');
+      state.timeLeft = state.timerSeconds;
+      renderTimer();
+
+      state.timerInterval = setInterval(() => {
+        state.timeLeft -= 1;
+        renderTimer();
+        if (state.timeLeft <= 5 && state.timeLeft > 0) {
+          playTickSound();
+        }
+        if (state.timeLeft <= 0) {
+          stopTimer();
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function renderTimer() {
+      const pct = Math.max(0, (state.timeLeft / state.timerSeconds) * 100);
+      timerFill.style.width = `${pct}%`;
+      timerPill.textContent = state.timeLeft;
+      const isUrgent = state.timeLeft <= 5;
+      timerFill.classList.toggle('urgent', isUrgent);
+      timerPill.classList.toggle('urgent', isUrgent);
+    }
+
+    function handleTimeout() {
+      if (state.userAnswers[state.currentIndex] !== null) return;
+      const item = state.activeQuestions[state.currentIndex];
+      if (item.type === 'fill') {
+        state.fillRevealed[state.currentIndex] = true;
+      }
+      state.userAnswers[state.currentIndex] = 'timeout';
+      playWrongSound();
+      applyRevealState();
+    }
+
+    // Format fill-in-the-blank text with styled dashed blanks or revealed green answers
+    function formatFillQuestion(item, revealed) {
+      let blankIdx = 0;
+      return item.q.replace(/\.{3,}/g, () => {
+        const ans = item.answers[blankIdx] || '';
+        blankIdx += 1;
+        if (revealed) {
+          return `<span class="blank-pill revealed">${ans}</span>`;
+        }
+        return `<span class="blank-pill">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>`;
+      });
+    }
+
+    // =========================================================================
+    // QUIZ FLOW
+    // =========================================================================
+    function startQuiz() {
+      let list = getFilteredQuestions();
+      if (list.length === 0) return;
+
+      state.shuffle = shuffleToggle.checked;
+      state.showScoreboard = scoreboardToggle.checked;
+      state.activeQuestions = state.shuffle ? shuffleArray(list) : [...list];
+      state.currentIndex = 0;
+      state.userAnswers = new Array(state.activeQuestions.length).fill(null);
+      state.fillRevealed = new Array(state.activeQuestions.length).fill(false);
+      state.teamScores = { 1: 0, 2: 0 };
+      updateScoreDisplay();
+
+      scoreboardStrip.classList.toggle('hidden', !state.showScoreboard);
+      setupScreen.classList.add('hidden');
+      endScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      stopTimer();
+      const item = state.activeQuestions[state.currentIndex];
+      const total = state.activeQuestions.length;
+
+      qCounter.textContent = `${state.currentIndex + 1} / ${total}`;
+      if (item.type === 'tf') qTypeBadge.textContent = 'صح وخطأ';
+      else if (item.type === 'fill') qTypeBadge.textContent = 'أكمل الفراغ';
+      else qTypeBadge.textContent = 'اختيار من متعدد';
+
+      qLessonBadge.textContent = item.lesson;
+
+      feedbackBanner.classList.add('hidden');
+      feedbackBanner.className = 'feedback-banner hidden';
+
+      // Build options area
+      optionsGrid.innerHTML = '';
+      optionsGrid.classList.toggle('tf-mode', item.type === 'tf');
+      optionsGrid.classList.toggle('fill-mode', item.type === 'fill');
+
+      if (item.type === 'fill') {
+        const revealed = state.fillRevealed[state.currentIndex] || state.userAnswers[state.currentIndex] !== null;
+        questionText.innerHTML = formatFillQuestion(item, revealed);
+
+        if (!revealed) {
+          const revealBtn = document.createElement('button');
+          revealBtn.type = 'button';
+          revealBtn.className = 'btn-reveal-answer';
+          revealBtn.innerHTML = `<span>👁 إظهار الإجابة النموذجية</span>`;
+          revealBtn.addEventListener('click', revealFillAnswer);
+          optionsGrid.appendChild(revealBtn);
+          startTimer();
+        } else {
+          timerWrap.classList.add('hidden');
+          timerPill.classList.add('hidden');
+          renderFillGradeButtons();
+          applyRevealState();
+        }
+      } else {
+        questionText.textContent = item.q;
+        const mcqSymbols = ['▲', '◆', '●', '■'];
+        const tfSymbols = ['✓', '✗'];
+        const colorClasses = item.type === 'tf' ? ['opt-3', 'opt-0'] : ['opt-0', 'opt-1', 'opt-2', 'opt-3'];
+
+        item.options.forEach((optLabel, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `option-btn ${colorClasses[idx]}`;
+          btn.dataset.index = idx;
+
+          const sym = item.type === 'tf' ? tfSymbols[idx] : mcqSymbols[idx];
+          btn.innerHTML = `
+            <span class="opt-key-hint">${idx + 1}</span>
+            <span class="opt-symbol">${sym}</span>
+            <span class="opt-text">${optLabel}</span>
+          `;
+          btn.addEventListener('click', () => selectOption(idx));
+          optionsGrid.appendChild(btn);
+        });
+
+        // If already answered earlier (navigated back), show reveal immediately
+        if (state.userAnswers[state.currentIndex] !== null) {
+          timerWrap.classList.add('hidden');
+          timerPill.classList.add('hidden');
+          applyRevealState();
+        } else {
+          startTimer();
+        }
+      }
+
+      prevBtn.disabled = state.currentIndex === 0;
+      nextBtn.textContent = state.currentIndex === total - 1 ? 'عرض النتيجة النهائية 🏆' : 'السؤال التالي ←';
+    }
+
+    function revealFillAnswer() {
+      stopTimer();
+      state.fillRevealed[state.currentIndex] = true;
+      const item = state.activeQuestions[state.currentIndex];
+      questionText.innerHTML = formatFillQuestion(item, true);
+      optionsGrid.innerHTML = '';
+      renderFillGradeButtons();
+      feedbackBanner.classList.remove('hidden', 'correct', 'wrong', 'timeout');
+      feedbackBanner.textContent = `الإجابة النموذجية: ${item.answers.join(' — ')}`;
+      feedbackBanner.classList.add('correct');
+    }
+
+    function renderFillGradeButtons() {
+      const row = document.createElement('div');
+      row.className = 'fill-grade-row';
+
+      const btnCorrect = document.createElement('button');
+      btnCorrect.type = 'button';
+      btnCorrect.className = 'option-btn opt-3';
+      btnCorrect.style.justifyContent = 'center';
+      btnCorrect.style.fontSize = 'clamp(1.8rem, 3.8vw, 3rem)';
+      btnCorrect.innerHTML = `<span class="opt-key-hint">1</span><span class="opt-symbol">✓</span><span>إجابة صحيحة</span>`;
+      btnCorrect.addEventListener('click', () => gradeFill(true));
+
+      const btnWrong = document.createElement('button');
+      btnWrong.type = 'button';
+      btnWrong.className = 'option-btn opt-0';
+      btnWrong.style.justifyContent = 'center';
+      btnWrong.style.fontSize = 'clamp(1.8rem, 3.8vw, 3rem)';
+      btnWrong.innerHTML = `<span class="opt-key-hint">2</span><span class="opt-symbol">✗</span><span>إجابة خاطئة</span>`;
+      btnWrong.addEventListener('click', () => gradeFill(false));
+
+      const status = state.userAnswers[state.currentIndex];
+      if (status === 'fill-correct') {
+        btnCorrect.classList.add('reveal-correct');
+        btnWrong.classList.add('reveal-dim');
+        btnCorrect.disabled = true;
+        btnWrong.disabled = true;
+      } else if (status === 'fill-wrong') {
+        btnWrong.classList.add('reveal-wrong-picked');
+        btnCorrect.classList.add('reveal-dim');
+        btnCorrect.disabled = true;
+        btnWrong.disabled = true;
+      }
+
+      row.appendChild(btnCorrect);
+      row.appendChild(btnWrong);
+      optionsGrid.appendChild(row);
+    }
+
+    function gradeFill(isCorrect) {
+      if (state.userAnswers[state.currentIndex] === 'fill-correct' || state.userAnswers[state.currentIndex] === 'fill-wrong') return;
+      state.userAnswers[state.currentIndex] = isCorrect ? 'fill-correct' : 'fill-wrong';
+      if (isCorrect) playCorrectSound();
+      else playWrongSound();
+      optionsGrid.innerHTML = '';
+      renderFillGradeButtons();
+      applyRevealState();
+    }
+
+    function selectOption(idx) {
+      if (state.userAnswers[state.currentIndex] !== null) return;
+      stopTimer();
+      state.userAnswers[state.currentIndex] = idx;
+
+      const item = state.activeQuestions[state.currentIndex];
+      if (idx === item.answer) {
+        playCorrectSound();
+      } else {
+        playWrongSound();
+      }
+      applyRevealState();
+    }
+
+    function applyRevealState() {
+      const item = state.activeQuestions[state.currentIndex];
+      const chosen = state.userAnswers[state.currentIndex];
+
+      feedbackBanner.classList.remove('hidden', 'correct', 'wrong', 'timeout');
+
+      if (item.type === 'fill') {
+        questionText.innerHTML = formatFillQuestion(item, true);
+        if (chosen === 'timeout') {
+          feedbackBanner.textContent = `انتهى الوقت! الإجابة النموذجية: ${item.answers.join(' — ')}`;
+          feedbackBanner.classList.add('timeout');
+        } else if (chosen === 'fill-correct') {
+          feedbackBanner.textContent = `✓ تم احتساب إجابة صحيحة!`;
+          feedbackBanner.classList.add('correct');
+        } else if (chosen === 'fill-wrong') {
+          feedbackBanner.textContent = `✗ تم احتساب إجابة خاطئة! الإجابة: ${item.answers.join(' — ')}`;
+          feedbackBanner.classList.add('wrong');
+        } else {
+          feedbackBanner.textContent = `الإجابة النموذجية: ${item.answers.join(' — ')}`;
+          feedbackBanner.classList.add('correct');
+        }
+        return;
+      }
+
+      const buttons = optionsGrid.querySelectorAll('.option-btn');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === item.answer) {
+          btn.classList.add('reveal-correct');
+        } else if (idx === chosen) {
+          btn.classList.add('reveal-wrong-picked');
+        } else {
+          btn.classList.add('reveal-dim');
+        }
+      });
+
+      const noteText = item.note ? ` — ${item.note}` : '';
+      if (chosen === 'timeout') {
+        feedbackBanner.textContent = `انتهى الوقت! الإجابة الصحيحة باللون الأخضر${noteText}`;
+        feedbackBanner.classList.add('timeout');
+      } else if (chosen === item.answer) {
+        feedbackBanner.textContent = `✓ إجابة صحيحة! أحسنت${noteText}`;
+        feedbackBanner.classList.add('correct');
+      } else {
+        feedbackBanner.textContent = `✗ إجابة خاطئة! الإجابة الصحيحة باللون الأخضر${noteText}`;
+        feedbackBanner.classList.add('wrong');
+      }
+    }
+
+    function goNext() {
+      if (state.currentIndex < state.activeQuestions.length - 1) {
+        state.currentIndex += 1;
+        renderQuestion();
+      } else {
+        showEndScreen();
+      }
+    }
+
+    function goPrev() {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderQuestion();
+      }
+    }
+
+    function showEndScreen() {
+      stopTimer();
+      quizScreen.classList.add('hidden');
+      endScreen.classList.remove('hidden');
+
+      let correct = 0;
+      let wrong = 0;
+      state.activeQuestions.forEach((item, idx) => {
+        const ans = state.userAnswers[idx];
+        if (item.type === 'fill') {
+          if (ans === 'fill-correct') correct += 1;
+          else if (ans === 'fill-wrong' || ans === 'timeout') wrong += 1;
+        } else {
+          if (ans === item.answer) correct += 1;
+          else if (ans !== null) wrong += 1;
+        }
+      });
+
+      document.getElementById('stat-total').textContent = state.activeQuestions.length;
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-wrong').textContent = wrong;
+
+      const endTeams = document.getElementById('end-teams');
+      if (state.showScoreboard) {
+        endTeams.classList.remove('hidden');
+        document.getElementById('end-score-t1').textContent = state.teamScores[1];
+        document.getElementById('end-score-t2').textContent = state.teamScores[2];
+      } else {
+        endTeams.classList.add('hidden');
+      }
+    }
+
+    function updateScoreDisplay() {
+      document.getElementById('score-t1').textContent = state.teamScores[1];
+      document.getElementById('score-t2').textContent = state.teamScores[2];
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.querySelectorAll('#type-filter-row .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#type-filter-row .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.filterType = btn.dataset.type;
+        updateCountPreview();
+      });
+    });
+
+    document.querySelectorAll('#timer-filter-row .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#timer-filter-row .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.timerSeconds = parseInt(btn.dataset.timer, 10);
+      });
+    });
+
+    lessonSelect.addEventListener('change', () => {
+      state.filterLesson = lessonSelect.value;
+      updateCountPreview();
+    });
+
+    document.getElementById('start-btn').addEventListener('click', startQuiz);
+    document.getElementById('replay-btn').addEventListener('click', startQuiz);
+
+    document.getElementById('back-to-menu-btn').addEventListener('click', () => {
+      stopTimer();
+      quizScreen.classList.add('hidden');
+      setupScreen.classList.remove('hidden');
+    });
+
+    document.getElementById('end-menu-btn').addEventListener('click', () => {
+      stopTimer();
+      endScreen.classList.add('hidden');
+      setupScreen.classList.remove('hidden');
+    });
+
+    document.getElementById('setup-fs-btn').addEventListener('click', toggleFullscreen);
+    document.getElementById('quiz-fs-btn').addEventListener('click', toggleFullscreen);
+
+    document.getElementById('setup-mute-btn').addEventListener('click', () => {
+      state.muted = !state.muted;
+      updateMuteButtons();
+    });
+    document.getElementById('quiz-mute-btn').addEventListener('click', () => {
+      state.muted = !state.muted;
+      updateMuteButtons();
+    });
+
+    scoreboardStrip.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-team]');
+      if (!btn) return;
+      const team = btn.dataset.team;
+      const delta = parseInt(btn.dataset.delta, 10);
+      state.teamScores[team] = Math.max(0, state.teamScores[team] + delta);
+      updateScoreDisplay();
+    });
+
+    prevBtn.addEventListener('click', goPrev);
+    nextBtn.addEventListener('click', goNext);
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'f' || e.key === 'F' || e.key === 'ب') {
+        toggleFullscreen();
+        return;
+      }
+
+      if (quizScreen.classList.contains('hidden')) return;
+
+      const currentItem = state.activeQuestions[state.currentIndex];
+
+      if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (currentItem && currentItem.type === 'fill' && !state.fillRevealed[state.currentIndex] && state.userAnswers[state.currentIndex] === null && (e.key === ' ' || e.key === 'Enter')) {
+          revealFillAnswer();
+        } else {
+          goNext();
+        }
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goPrev();
+      } else if (['1', '2', '3', '4'].includes(e.key)) {
+        const idx = parseInt(e.key, 10) - 1;
+        if (currentItem && currentItem.type === 'fill') {
+          if (state.fillRevealed[state.currentIndex]) {
+            if (e.key === '1') gradeFill(true);
+            else if (e.key === '2') gradeFill(false);
+          }
+        } else if (currentItem && idx < currentItem.options.length) {
+          selectOption(idx);
+        }
+      }
+    });
+
+    // Init
+    updateCountPreview();
+    updateMuteButtons();
+  </script>
+</body>
+</html>
