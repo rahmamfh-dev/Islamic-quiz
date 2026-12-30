@@ -695,9 +695,21 @@
     }
 
     @media (max-width: 768px) {
-      #quiz-screen { height: auto; min-height: 100vh; overflow: visible; }
-.quiz-topbar { flex-wrap: wrap; gap: 6px; }
-.topbar-left, .topbar-right { flex-wrap: wrap; width: 100%; justify-content: space-between; }
+      #quiz-screen {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+      }
+      .quiz-topbar {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .topbar-left,
+      .topbar-right {
+        flex-wrap: wrap;
+        width: 100%;
+        justify-content: space-between;
+      }
       .shortcut-hint, .badge-lesson { display: none; }
       .options-grid {
         grid-template-columns: 1fr;
@@ -823,7 +835,7 @@
         <div class="setup-header">
           <div class="setup-title-wrap">
             <h1>مسابقة التربية الإسلامية — الصف العاشر</h1>
-          </div>
+                      </div>
           <div style="display:flex; gap:8px;">
             <button type="button" class="top-icon-btn" id="setup-mute-btn" title="كتم/تشغيل الصوت">🔊 الصوت</button>
             <button type="button" class="top-icon-btn" id="setup-fs-btn" title="ملء الشاشة (F)">⛶ ملء الشاشة</button>
@@ -874,7 +886,6 @@
               <input type="checkbox" id="shuffle-toggle" checked>
               خلط الأسئلة عشوائياً
             </label>
-            <label class="toggle-label">
           </div>
         </div>
 
@@ -902,7 +913,7 @@
       </div>
 
       <!-- Optional Team Scoreboard -->
-      <div class="scoreboard-strip" id="scoreboard-strip">
+      <div class="scoreboard-strip hidden" id="scoreboard-strip">
         <div class="team-box team-1">
           <span class="team-name">فريق 1</span>
           <span class="team-score" id="score-t1">0</span>
@@ -1354,7 +1365,6 @@
       if (list.length === 0) return;
 
       state.shuffle = shuffleToggle.checked;
-      state.showScoreboard = false;
       state.activeQuestions = state.shuffle ? shuffleArray(list) : [...list];
       state.currentIndex = 0;
       state.userAnswers = new Array(state.activeQuestions.length).fill(null);
@@ -1606,13 +1616,7 @@
       document.getElementById('stat-wrong').textContent = wrong;
 
       const endTeams = document.getElementById('end-teams');
-      if (state.showScoreboard) {
-        endTeams.classList.remove('hidden');
-        document.getElementById('end-score-t1').textContent = state.teamScores[1];
-        document.getElementById('end-score-t2').textContent = state.teamScores[2];
-      } else {
-        endTeams.classList.add('hidden');
-      }
+      endTeams.classList.add('hidden');
     }
 
     function updateScoreDisplay() {
