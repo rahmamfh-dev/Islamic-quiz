@@ -1223,7 +1223,6 @@
 
     const lessonSelect = document.getElementById('lesson-select');
     const shuffleToggle = document.getElementById('shuffle-toggle');
-    const scoreboardToggle = document.getElementById('scoreboard-toggle');
     const countPreview = document.getElementById('count-preview');
 
     const qCounter = document.getElementById('q-counter');
@@ -1353,7 +1352,7 @@
       if (list.length === 0) return;
 
       state.shuffle = shuffleToggle.checked;
-      state.showScoreboard = scoreboardToggle.checked;
+      state.showScoreboard = false;
       state.activeQuestions = state.shuffle ? shuffleArray(list) : [...list];
       state.currentIndex = 0;
       state.userAnswers = new Array(state.activeQuestions.length).fill(null);
