@@ -18,13 +18,13 @@
       --text-dark: #1a1a2e;
       --text-muted: #555570;
 
-      /* Kahoot-style vivid high-contrast button colors */
-      --c-red: #e21b3c;
-      --c-red-dark: #b0122d;
       --c-blue: #1368ce;
       --c-blue-dark: #0c4d9c;
       --c-yellow: #d89e00;
       --c-yellow-dark: #a67900;
+      /* Kahoot-style vivid high-contrast button colors */
+      --c-red: #e21b3c;
+      --c-red-dark: #b0122d;
       --c-green: #26890c;
       --c-green-dark: #1b6308;
 
@@ -820,6 +820,7 @@
         <div class="setup-header">
           <div class="setup-title-wrap">
             <h1>مسابقة التربية الإسلامية — الصف العاشر</h1>
+            <p>تطبيق صفي يعمل بدون إنترنت • خط كبير وواضح للعرض المباشر على اللابتوب</p>
           </div>
           <div style="display:flex; gap:8px;">
             <button type="button" class="top-icon-btn" id="setup-mute-btn" title="كتم/تشغيل الصوت">🔊 الصوت</button>
@@ -872,6 +873,9 @@
               خلط الأسئلة عشوائياً
             </label>
             <label class="toggle-label">
+              <input type="checkbox" id="scoreboard-toggle" checked>
+              إظهار لوحة نقاط الفرق (فريق 1 / فريق 2)
+            </label>
           </div>
         </div>
 
@@ -895,6 +899,22 @@
           <button type="button" class="mini-btn" id="quiz-mute-btn" title="كتم/تشغيل الصوت">🔊</button>
           <button type="button" class="mini-btn" id="quiz-fs-btn" title="ملء الشاشة (F)">⛶ ملء الشاشة</button>
           <button type="button" class="mini-btn" id="back-to-menu-btn">العودة للقائمة</button>
+        </div>
+      </div>
+
+      <!-- Optional Team Scoreboard -->
+      <div class="scoreboard-strip" id="scoreboard-strip">
+        <div class="team-box team-1">
+          <span class="team-name">فريق 1</span>
+          <span class="team-score" id="score-t1">0</span>
+          <button type="button" class="team-plus" data-team="1" data-delta="1">+1</button>
+          <button type="button" class="team-minus" data-team="1" data-delta="-1">-</button>
+        </div>
+        <div class="team-box team-2">
+          <span class="team-name">فريق 2</span>
+          <span class="team-score" id="score-t2">0</span>
+          <button type="button" class="team-plus" data-team="2" data-delta="1">+1</button>
+          <button type="button" class="team-minus" data-team="2" data-delta="-1">-</button>
         </div>
       </div>
 
